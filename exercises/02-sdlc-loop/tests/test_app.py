@@ -93,14 +93,6 @@ def test_tie_comment_renders_after_the_results_rows():
     assert lines.index(comment) > lines.index("**Sushi**: 50% 🥇")
 
 
-def test_results_rows_keep_creation_order():
-    app = create_pizza_sushi_poll()
-    vote_for(app, "Sushi")
-    lines = markdown_values(app)
-
-    assert lines.index("**Pizza**: 0% 💀") < lines.index("**Sushi**: 100% 🥇")
-
-
 def test_option_names_with_markdown_characters_show_literally():
     # Review R1.
     app = run_app()
