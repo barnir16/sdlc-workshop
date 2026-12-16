@@ -7,7 +7,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from poll import store
-from poll.core import EMPTY_POLL_MESSAGE
+
+CRICKETS = "🦗 Crickets… this poll is lonelier than a gym in February."
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
@@ -54,13 +55,13 @@ def test_a_fresh_poll_shows_crickets_until_someone_votes():
 
     lines = [m.value for m in app.markdown]
     assert not app.exception
-    assert lines.index(EMPTY_POLL_MESSAGE) < lines.index("**Pizza**: 0% 💀")
+    assert lines.index(CRICKETS) < lines.index("**Pizza**: 0% 💀")
 
     app.radio[0].set_value("Sushi")
     app.button[0].click().run()
 
     assert not app.exception
-    assert EMPTY_POLL_MESSAGE not in [m.value for m in app.markdown]
+    assert CRICKETS not in [m.value for m in app.markdown]
     assert "**Sushi**: 100% 🥇" in [m.value for m in app.markdown]
 
 
