@@ -62,3 +62,45 @@ def test_a_fresh_poll_shows_crickets_until_someone_votes():
     assert not app.exception
     assert EMPTY_POLL_MESSAGE not in [m.value for m in app.markdown]
     assert "**Sushi**: 100% 🥇" in [m.value for m in app.markdown]
+
+
+def create_pizza_sushi_poll():
+    app = run_app()
+    app.text_input[0].input("Lunch?")
+    app.text_area[0].input("Pizza\nSushi")
+    app.button[0].click().run()
+    return app
+
+
+def vote_for(app, option):
+    app.radio[0].set_value(option)
+    app.button[0].click().run()
+
+
+def markdown_values(app):
+    return [m.value for m in app.markdown]
+
+
+def test_crickets_render_before_the_results_rows():
+    lines = markdown_values(create_pizza_sushi_poll())
+
+    assert lines.index(EMPTY_POLL_MESSAGE) < lines.index("**Pizza**: 0% 💀")
+
+
+def test_tie_comment_renders_after_the_results_rows():
+    app = create_pizza_sushi_poll()
+    vote_for(app, "Pizza")
+    vote_for(app, "Sushi")
+    lines = markdown_values(app)
+
+    comment = "_🥇 Pizza & Sushi: gold, share the spotlight!_"
+    assert not app.exception
+    assert lines.index(comment) > lines.index("**Sushi**: 50% 🥇")
+
+
+def test_results_rows_keep_creation_order():
+    app = create_pizza_sushi_poll()
+    vote_for(app, "Sushi")
+    lines = markdown_values(app)
+
+    assert lines.index("**Pizza**: 0% 💀") < lines.index("**Sushi**: 100% 🥇")

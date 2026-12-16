@@ -213,3 +213,36 @@ def test_the_empty_poll_message():
 
 def test_a_poll_with_no_votes_has_no_tie_comments():
     assert tie_comments(make_poll()) == []
+
+
+def test_format_share_drops_point_zero_after_rounding():
+    # 50.01% rounds to 50.0, shown without the ".0" but still marked as rounded.
+    assert format_share(5001, 10000) == "~50%"
+
+
+def test_fifth_rank_and_below_get_applause():
+    poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 2, "E": 1})
+
+    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥈", "🥉", "👏", "👏"]
+
+
+def test_tie_comments_in_gold_silver_bronze_order():
+    poll = poll_with_votes({"A": 3, "B": 3, "C": 2, "D": 2, "E": 1, "F": 1})
+
+    assert tie_comments(poll) == [
+        "🥇 A & B: gold, share the spotlight!",
+        "🥈 C & D: silver, shared custody.",
+        "🥉 E & F: bronze, buy one get one free.",
+    ]
+
+
+def test_tied_names_follow_creation_order_when_not_adjacent():
+    poll = poll_with_votes({"A": 2, "B": 5, "C": 2})
+
+    assert tie_comments(poll) == ["🥈 A & C: silver, shared custody."]
+
+
+def test_four_way_tie_joins_names_with_commas_and_one_ampersand():
+    poll = poll_with_votes({"A": 1, "B": 1, "C": 1, "D": 1})
+
+    assert tie_comments(poll) == ["🥇 A, B, C & D: gold, share the spotlight!"]

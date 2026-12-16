@@ -100,7 +100,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
 - [x] /sdlc:build: 4 of 4 tasks, test-first, one commit each
-- [ ] /sdlc:test
+- [x] /sdlc:test: 12 criteria + 13 edge cases mapped by test-engineer; 8 gaps closed (6 partial, 1 order, 1 app layout), no bugs found; "list under the bar chart" not testable with AppTest element order, left to manual check
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -116,4 +116,6 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:11 · task 3 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 42 passed, All checks passed; AppTest render of the A–F example → 0 exceptions, comments `🥇 A & B: gold, share the spotlight!`, `🥈 C & D: silver, shared custody.`
 - 2026-12-16 20:11 · task 4 RED · `uv run python -m pytest -q` → ImportError: cannot import name 'EMPTY_POLL_MESSAGE' from 'poll.core' in test_core.py and test_app.py (expected)
 - 2026-12-16 20:12 · task 4 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 45 passed, All checks passed (new app test also asserts no page exceptions before and after a vote)
+- 2026-12-16 20:13 · /sdlc:test gap tests · `uv run python -m pytest -q` → 53 passed (8 new: `~50%` after rounding, 5th rank 👏, gold→silver→bronze order, non-adjacent tie names, 4-way join, crickets above rows, tie comment below rows, app row order; all green on first run, so they pin existing behavior)
+- 2026-12-16 20:14 · /sdlc:test · `uv run python -m pytest -q && uv run python -m ruff check .` → 53 passed, All checks passed
 
