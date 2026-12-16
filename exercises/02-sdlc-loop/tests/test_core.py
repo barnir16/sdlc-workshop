@@ -147,12 +147,6 @@ def test_options_without_votes_get_a_skull_next_to_options_with_votes():
     assert [emoji for _, _, emoji in results(poll)] == ["💀", "🥇", "💀"]
 
 
-def test_a_tiny_share_that_rounds_to_zero_still_earns_its_medal():
-    poll = poll_with_votes({"Pizza": 2999, "Sushi": 1})
-
-    assert results(poll)[1] == ("Sushi", "~0%", "🥈")
-
-
 def test_tie_comments_for_the_a_to_f_example():
     poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
 

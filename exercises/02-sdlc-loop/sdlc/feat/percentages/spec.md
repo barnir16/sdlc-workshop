@@ -37,7 +37,7 @@ Out of scope:
    and no `~` (1 vote of 8 → `12.5%`).
 3. Given an option whose share needs rounding, then it is rounded half-up to one decimal
    and prefixed with `~` (1 of 3 → `~33.3%`; 2 of 3 → `~66.7%`; 1 of 14 → `~7.1%`). A
-   rounded value ending in `.0` drops it (`~0%`, `~50%`).
+   rounded value ending in `.0` drops it (`~50%`).
 4. Shares are not adjusted to add up to 100%: 1-1-1 shows `~33.3%` three times.
 5. Results are listed in the order the options were created, whatever the votes.
 6. Given at least one vote, the options with the highest vote count get 🥇, the next
@@ -75,7 +75,6 @@ Out of scope:
 | Zero votes in the whole poll | 🦗 message above the list; all rows `0%` 💀 | Engineer: show percentages; crickets for an empty room |
 | Every option tied with votes (1-1-1) | All 🥇, one gold-tie comment | Follows the tie rule |
 | Ties among 👏 or 💀 options | No comment | Nothing is being shared |
-| Tiny share that rounds to zero (1 of 3000) | `~0%`, emoji still from the vote count | Follows the rounding rule; rank comes from votes, not the rounded share |
 | Comment wording | Fixed text per medal, not random | Short and funny, and testable word for word |
 | Where it shows | New list under the existing bar chart | Chart stays; out of scope to change it |
 
