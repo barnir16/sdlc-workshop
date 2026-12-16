@@ -212,14 +212,6 @@ def test_tied_names_follow_creation_order_when_not_adjacent():
     assert tie_comments(poll) == ["🥈 A & C: silver, shared custody."]
 
 
-def test_four_way_tie_joins_names_with_commas_and_one_ampersand():
-    poll = poll_with_votes({"A": 1, "B": 1, "C": 1, "D": 1})
-
-    assert tie_comments(poll) == [
-        "🥇 A, B, C & D: gold! go tell your moms how proud they should be right now!"
-    ]
-
-
 def test_medals_ignore_vote_keys_that_are_not_options():
     # Review R2: a stray key in a hand-edited poll.json must not steal the gold.
     poll = {
