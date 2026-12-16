@@ -38,8 +38,8 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
   part of #11. The app lists every option with its share under the chart, in creation
   order (emoji column empty for now).
 - Test that proves it: `format_share` cases `2/4 → 50%`, `0/4 → 0%`, `4/4 → 100%`,
-  `1/8 → 12.5%`, `1/3 → ~33.3%`, `2/3 → ~66.7%`, `1/14 → ~7.1%`, `1/2000 → ~0%`, `0/0 → 0%`,
-  plus a half-up case; `results` keeps creation order when a later option has more votes;
+  `1/8 → 12.5%`, `1/3 → ~33.3%`, `2/3 → ~66.7%`, `1/14 → ~7.1%`, `1/3000 → ~0%`, `0/0 → 0%`,
+  plus a half-up case (`1/16 → ~6.3%`); `results` keeps creation order when a later option has more votes;
   1-1-1 gives `~33.3%` three times.
 - Files: `poll/core.py`, `tests/test_core.py`, `app.py`
 - Size: S
@@ -49,7 +49,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - Acceptance criteria: spec #6, #7, #8, and the share + emoji rows of #9 (A–F example).
 - Test that proves it: the A–F example row by row; four distinct counts (5-3-2-1) give
   🥇🥈🥉👏; 1-1-1 gives three 🥇; an option with 0 votes gets 💀 next to options with votes;
-  1 vote of 2000 is not 💀; a poll with zero votes gives all 💀.
+  1 vote of 3000 is not 💀; a poll with zero votes gives all 💀.
 - Files: `poll/core.py`, `tests/test_core.py`, `app.py`
 - Size: S
 
@@ -99,10 +99,15 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [ ] /sdlc:build
+- [x] /sdlc:build: task 1 of 4
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
+
+- 2026-12-16 20:03 · task 1 RED · `uv run python -m pytest -q tests/test_core.py` → ImportError: cannot import name 'format_share' from 'poll.core' (expected)
+- 2026-12-16 20:03 · task 1 GREEN (core) · `uv run python -m pytest -q tests/test_core.py` → 25 passed
+- 2026-12-16 20:03 · task 1 · `uv run python -m pytest -q && uv run python -m ruff check .` → 31 passed; ruff F811 in app.py (`results` chart variable shadowed the new function), fixed by renaming it `chart_data`
+- 2026-12-16 20:04 · task 1 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 31 passed, All checks passed; AppTest render with votes 1/2/0 → 0 exceptions, rows `~33.3%`, `~66.7%`, `0%`
 

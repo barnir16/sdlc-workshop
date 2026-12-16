@@ -75,7 +75,7 @@ Out of scope:
 | Zero votes in the whole poll | 🦗 message above the list; all rows `0%` 💀 | Engineer: show percentages; crickets for an empty room |
 | Every option tied with votes (1-1-1) | All 🥇, one gold-tie comment | Follows the tie rule |
 | Ties among 👏 or 💀 options | No comment | Nothing is being shared |
-| Tiny share that rounds to zero (1 of 2000) | `~0%`, emoji still from the vote count | Follows the rounding rule; rank comes from votes, not the rounded share |
+| Tiny share that rounds to zero (1 of 3000) | `~0%`, emoji still from the vote count | Follows the rounding rule; rank comes from votes, not the rounded share |
 | Comment wording | Fixed text per medal, not random | Short and funny, and testable word for word |
 | Where it shows | New list under the existing bar chart | Chart stays; out of scope to change it |
 

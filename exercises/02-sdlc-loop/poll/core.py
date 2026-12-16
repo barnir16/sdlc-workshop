@@ -6,6 +6,7 @@ function takes a poll and returns a value or a new poll.
 
 from __future__ import annotations
 
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TypedDict
 
 
@@ -43,3 +44,22 @@ def tally(poll: Poll) -> list[tuple[str, int]]:
 
 def total_votes(poll: Poll) -> int:
     return sum(poll["votes"].values())
+
+
+def format_share(count: int, total: int) -> str:
+    """`count` as a share of `total`: one decimal, rounded half-up, `~` when rounded.
+
+    2 of 4 is "50%", 1 of 8 is "12.5%", 1 of 3 is "~33.3%". No votes at all is "0%".
+    """
+    if total == 0:
+        return "0%"
+    exact = Decimal(count) * 100 / Decimal(total)
+    rounded = exact.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    text = f"{rounded.normalize():f}%"
+    return text if rounded == exact else f"~{text}"
+
+
+def results(poll: Poll) -> list[tuple[str, str, str]]:
+    """(option, share, emoji) for each option, in the order the options were created."""
+    total = total_votes(poll)
+    return [(option, format_share(count, total), "") for option, count in tally(poll)]
