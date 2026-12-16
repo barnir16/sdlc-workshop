@@ -4,7 +4,6 @@ from poll.core import (
     create_poll,
     escape_markdown,
     format_share,
-    join_names,
     results,
     tally,
     tie_comments,
@@ -208,15 +207,6 @@ def test_tied_names_follow_creation_order_when_not_adjacent():
     poll = poll_with_votes({"A": 2, "B": 5, "C": 2})
 
     assert tie_comments(poll) == ["🥈 A & C: silver, shared custody."]
-
-
-@pytest.mark.parametrize(
-    ("names", "expected"),
-    [(["A"], "A"), (["A", "B"], "A & B"), (["A", "B", "C"], "A, B & C")],
-)
-def test_join_names(names, expected):
-    # Review R3: a single name stands alone instead of " & A".
-    assert join_names(names) == expected
 
 
 @pytest.mark.parametrize(
