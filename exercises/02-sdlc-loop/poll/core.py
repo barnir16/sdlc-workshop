@@ -6,6 +6,7 @@ function takes a poll and returns a value or a new poll.
 
 from __future__ import annotations
 
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TypedDict
 
@@ -86,6 +87,14 @@ def results(poll: Poll) -> list[tuple[str, str, str]]:
         (option, format_share(count, total), rank_emoji(count, ranked_counts))
         for option, count in counts
     ]
+
+
+MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]<>~|])")
+
+
+def escape_markdown(text: str) -> str:
+    """Backslash-escape characters that would turn plain text into markdown formatting."""
+    return MARKDOWN_SPECIAL.sub(r"\\\1", text)
 
 
 TIE_COMMENTS = {

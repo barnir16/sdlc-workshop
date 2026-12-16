@@ -104,3 +104,19 @@ def test_results_rows_keep_creation_order():
     lines = markdown_values(app)
 
     assert lines.index("**Pizza**: 0% 💀") < lines.index("**Sushi**: 100% 🥇")
+
+
+def test_option_names_with_markdown_characters_show_literally():
+    # Review R1.
+    app = run_app()
+    app.text_input[0].input("Lunch?")
+    app.text_area[0].input("a_b*\n[x](y)")
+    app.button[0].click().run()
+    vote_for(app, "a_b*")
+    vote_for(app, "[x](y)")
+    lines = markdown_values(app)
+
+    assert not app.exception
+    assert r"**a\_b\***: 50% 🥇" in lines
+    comment = r"_🥇 a\_b\* & \[x\](y): gold! go tell your moms how proud they should be right now!_"
+    assert comment in lines

@@ -3,6 +3,7 @@ import pytest
 from poll.core import (
     EMPTY_POLL_MESSAGE,
     create_poll,
+    escape_markdown,
     format_share,
     join_names,
     results,
@@ -271,3 +272,19 @@ def test_medals_ignore_vote_keys_that_are_not_options():
 def test_join_names(names, expected):
     # Review R3: a single name stands alone instead of " & A".
     assert join_names(names) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Pizza", "Pizza"),
+        ("a_b", r"a\_b"),
+        ("*x*", r"\*x\*"),
+        ("[x](http://e.com)", r"\[x\](http://e.com)"),
+        ("~tilde~ `code` <b> | pipe \\", r"\~tilde\~ \`code\` \<b\> \| pipe \\"),
+        ("Fish & Chips!", "Fish & Chips!"),
+    ],
+)
+def test_escape_markdown(text, expected):
+    # Review R1: option names must show literally, not as formatting or links.
+    assert escape_markdown(text) == expected

@@ -7,6 +7,7 @@ from poll import store
 from poll.core import (
     EMPTY_POLL_MESSAGE,
     create_poll,
+    escape_markdown,
     results,
     tally,
     tie_comments,
@@ -50,10 +51,10 @@ if total_votes(poll) == 0:
     st.markdown(EMPTY_POLL_MESSAGE)
 
 for option, share, emoji in results(poll):
-    st.markdown(f"**{option}**: {share} {emoji}".rstrip())
+    st.markdown(f"**{escape_markdown(option)}**: {share} {emoji}".rstrip())
 
 for comment in tie_comments(poll):
-    st.markdown(f"_{comment}_")
+    st.markdown(f"_{escape_markdown(comment)}_")
 
 if st.button("Reset poll"):
     store.clear()
