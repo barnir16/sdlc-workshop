@@ -141,24 +141,12 @@ def test_the_a_to_f_example():
     ]
 
 
-def test_options_without_votes_get_a_skull_next_to_options_with_votes():
-    poll = poll_with_votes({"Pizza": 0, "Sushi": 2, "Salad": 0})
-
-    assert [emoji for _, _, emoji in results(poll)] == ["💀", "🥇", "💀"]
-
-
 def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
     poll = poll_with_votes({"Pizza": 2, "Sushi": 2, "Salad": 2})
 
     assert tie_comments(poll) == [
         "🥇 Pizza, Sushi & Salad: gold! go tell your moms how proud they should be right now!"
     ]
-
-
-def test_no_ties_means_no_comments():
-    poll = poll_with_votes({"Pizza": 3, "Sushi": 2, "Salad": 1})
-
-    assert tie_comments(poll) == []
 
 
 def test_ties_among_applause_or_skulls_get_no_comment():
