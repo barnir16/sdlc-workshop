@@ -45,9 +45,10 @@ with st.form("vote"):
 
 chart_data = pd.DataFrame(tally(poll), columns=["Option", "Votes"]).set_index("Option")
 st.bar_chart(chart_data)
-st.caption(f"{total_votes(poll)} votes so far")
+total = total_votes(poll)
+st.caption(f"{total} votes so far")
 
-if total_votes(poll) == 0:
+if total == 0:
     st.markdown(EMPTY_POLL_MESSAGE)
 
 for option, share, emoji in results(poll):
