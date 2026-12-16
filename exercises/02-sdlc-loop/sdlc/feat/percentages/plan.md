@@ -102,7 +102,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - [x] /sdlc:build: 4 of 4 tasks, test-first, one commit each
 - [x] /sdlc:test: 12 criteria + 13 edge cases mapped by test-engineer; 8 gaps closed (6 partial, 1 order, 1 app layout), no bugs found; "list under the bar chart" not testable with AppTest element order, left to manual check
 - [x] /sdlc:review: 7 findings (all Suggestions): 6 fixed, 1 won't fix, 0 rejected; see review.md
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: nothing to simplify (review R5–R7 already refactored; tie_comments comprehension and grouping constants rejected as no gain; join_names one-name branch kept per Y12)
 
 ## Test evidence
 
@@ -128,3 +128,4 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:25 · /yagni audit (engineer request, before code-simplify) · `uv run python -m pytest -q --durations=12` → 64 passed in 10.10s; app tests ≈ 7.2s of it (4.25s is Streamlit warm-up on the first app test). 12 candidates; Y1–Y11 applied, Y12 (join_names one-name branch from R3) kept by the engineer
 - 2026-12-16 20:38 · /yagni Y1–Y11 · full suite + ruff gated before each of 10 commits → 64 → 50 passed, All checks passed; `pytest -q --durations=6` twice → 3.88s, 3.92s (3 slow app tests removed ≈ 1.1–1.3s of their own time; the rest of the drop is a warmer Streamlit import, not the cuts). Every spec criterion #1–#12 still maps to at least one test
 
+- 2026-12-16 20:40 · /sdlc:code-simplify · `uv run python -m pytest -q && uv run python -m ruff check .` → 50 passed in 9.01s, All checks passed; no code changed
