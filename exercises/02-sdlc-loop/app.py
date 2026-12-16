@@ -51,7 +51,7 @@ if total_votes(poll) == 0:
     st.markdown(EMPTY_POLL_MESSAGE)
 
 for option, share, emoji in results(poll):
-    st.markdown(f"**{escape_markdown(option)}**: {share} {emoji}".rstrip())
+    st.markdown(f"**{escape_markdown(option)}**: {share} {emoji}")
 
 for comment in tie_comments(poll):
     st.markdown(f"_{escape_markdown(comment)}_")
