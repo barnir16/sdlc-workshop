@@ -118,4 +118,6 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:12 · task 4 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 45 passed, All checks passed (new app test also asserts no page exceptions before and after a vote)
 - 2026-12-16 20:13 · /sdlc:test gap tests · `uv run python -m pytest -q` → 53 passed (8 new: `~50%` after rounding, 5th rank 👏, gold→silver→bronze order, non-adjacent tie names, 4-way join, crickets above rows, tie comment below rows, app row order; all green on first run, so they pin existing behavior)
 - 2026-12-16 20:14 · /sdlc:test · `uv run python -m pytest -q && uv run python -m ruff check .` → 53 passed, All checks passed
+- 2026-12-16 20:16 · gold-tie wording change (engineer request, spec #10 updated) RED · `uv run python -m pytest -q` → 5 failed, 48 passed (tests expect the new line, expected)
+- 2026-12-16 20:16 · gold-tie wording GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 53 passed; ruff E501 on two test lines, wrapped → All checks passed
 

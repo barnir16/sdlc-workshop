@@ -51,7 +51,7 @@ Out of scope:
 10. Given two or more options sharing a medal, then one comment per tied medal is shown
     under the list, in gold → silver → bronze order, naming the tied options in creation
     order joined as `A & B` or `A, B & C`:
-    - 🥇 `{names}: gold, share the spotlight!`
+    - 🥇 `{names}: gold! go tell your moms how proud they should be right now!`
     - 🥈 `{names}: silver, shared custody.`
     - 🥉 `{names}: bronze, buy one get one free.`
 11. Given a poll with zero votes, then the message

@@ -93,7 +93,7 @@ def test_tie_comment_renders_after_the_results_rows():
     vote_for(app, "Sushi")
     lines = markdown_values(app)
 
-    comment = "_🥇 Pizza & Sushi: gold, share the spotlight!_"
+    comment = "_🥇 Pizza & Sushi: gold! go tell your moms how proud they should be right now!_"
     assert not app.exception
     assert lines.index(comment) > lines.index("**Sushi**: 50% 🥇")
 

@@ -178,7 +178,7 @@ def test_tie_comments_for_the_a_to_f_example():
     poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
 
     assert tie_comments(poll) == [
-        "🥇 A & B: gold, share the spotlight!",
+        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
         "🥈 C & D: silver, shared custody.",
     ]
 
@@ -186,7 +186,9 @@ def test_tie_comments_for_the_a_to_f_example():
 def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
     poll = poll_with_votes({"Pizza": 2, "Sushi": 2, "Salad": 2})
 
-    assert tie_comments(poll) == ["🥇 Pizza, Sushi & Salad: gold, share the spotlight!"]
+    assert tie_comments(poll) == [
+        "🥇 Pizza, Sushi & Salad: gold! go tell your moms how proud they should be right now!"
+    ]
 
 
 def test_a_bronze_tie_gets_the_bronze_comment():
@@ -230,7 +232,7 @@ def test_tie_comments_in_gold_silver_bronze_order():
     poll = poll_with_votes({"A": 3, "B": 3, "C": 2, "D": 2, "E": 1, "F": 1})
 
     assert tie_comments(poll) == [
-        "🥇 A & B: gold, share the spotlight!",
+        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
         "🥈 C & D: silver, shared custody.",
         "🥉 E & F: bronze, buy one get one free.",
     ]
@@ -245,4 +247,6 @@ def test_tied_names_follow_creation_order_when_not_adjacent():
 def test_four_way_tie_joins_names_with_commas_and_one_ampersand():
     poll = poll_with_votes({"A": 1, "B": 1, "C": 1, "D": 1})
 
-    assert tie_comments(poll) == ["🥇 A, B, C & D: gold, share the spotlight!"]
+    assert tie_comments(poll) == [
+        "🥇 A, B, C & D: gold! go tell your moms how proud they should be right now!"
+    ]

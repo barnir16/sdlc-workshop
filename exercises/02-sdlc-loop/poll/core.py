@@ -88,7 +88,7 @@ def results(poll: Poll) -> list[tuple[str, str, str]]:
 
 
 TIE_COMMENTS = {
-    "🥇": "gold, share the spotlight!",
+    "🥇": "gold! go tell your moms how proud they should be right now!",
     "🥈": "silver, shared custody.",
     "🥉": "bronze, buy one get one free.",
 }
