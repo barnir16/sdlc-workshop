@@ -28,13 +28,19 @@ def test_create_a_poll_then_vote():
     app.text_area[0].input("Pizza\nSushi")
     app.button[0].click().run()
 
+    lines = markdown_values(app)
+    assert not app.exception
     assert app.subheader[0].value == "Lunch?"
+    assert lines.index(CRICKETS) < lines.index("**Pizza**: 0% 💀")
 
-    app.radio[0].set_value("Sushi")
-    app.button[0].click().run()
+    vote_for(app, "Sushi")
+    lines = markdown_values(app)
 
+    assert not app.exception
     assert store.load()["votes"] == {"Pizza": 0, "Sushi": 1}
     assert "1 votes so far" in app.caption[0].value
+    assert CRICKETS not in lines
+    assert "**Sushi**: 100% 🥇" in lines
 
 
 def test_invalid_poll_shows_an_error():
@@ -45,24 +51,6 @@ def test_invalid_poll_shows_an_error():
 
     assert "two options" in app.error[0].value
     assert store.load() is None
-
-
-def test_a_fresh_poll_shows_crickets_until_someone_votes():
-    app = run_app()
-    app.text_input[0].input("Lunch?")
-    app.text_area[0].input("Pizza\nSushi")
-    app.button[0].click().run()
-
-    lines = [m.value for m in app.markdown]
-    assert not app.exception
-    assert lines.index(CRICKETS) < lines.index("**Pizza**: 0% 💀")
-
-    app.radio[0].set_value("Sushi")
-    app.button[0].click().run()
-
-    assert not app.exception
-    assert CRICKETS not in [m.value for m in app.markdown]
-    assert "**Sushi**: 100% 🥇" in [m.value for m in app.markdown]
 
 
 def vote_for(app, option):
