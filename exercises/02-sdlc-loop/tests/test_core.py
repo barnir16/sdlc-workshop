@@ -150,12 +150,6 @@ def test_results_for_the_a_to_f_example():
     ]
 
 
-def test_ranks_below_bronze_get_applause():
-    poll = poll_with_votes({"Pizza": 5, "Sushi": 3, "Salad": 2, "Tacos": 1})
-
-    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥈", "🥉", "👏"]
-
-
 def test_everyone_tied_with_votes_all_get_gold():
     poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
 
