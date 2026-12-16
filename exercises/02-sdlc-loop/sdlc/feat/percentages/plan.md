@@ -125,4 +125,6 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:21 · review R5 refactor · full suite + ruff → 57 passed, All checks passed
 - 2026-12-16 20:22 · review R1 RED · `uv run python -m pytest -q` → ImportError: cannot import name 'escape_markdown' (expected); GREEN → 64 passed; ruff E501 on one test line, wrapped → All checks passed
 - 2026-12-16 20:23 · review R6, R7 refactors · full suite + ruff after each → 64 passed, All checks passed
+- 2026-12-16 20:25 · /yagni audit (engineer request, before code-simplify) · `uv run python -m pytest -q --durations=12` → 64 passed in 10.10s; app tests ≈ 7.2s of it (4.25s is Streamlit warm-up on the first app test). 12 candidates; Y1–Y11 applied, Y12 (join_names one-name branch from R3) kept by the engineer
+- 2026-12-16 20:38 · /yagni Y1–Y11 · full suite + ruff gated before each of 10 commits → 64 → 50 passed, All checks passed; `pytest -q --durations=6` twice → 3.88s, 3.92s (3 slow app tests removed ≈ 1.1–1.3s of their own time; the rest of the drop is a warmer Streamlit import, not the cuts). Every spec criterion #1–#12 still maps to at least one test
 
