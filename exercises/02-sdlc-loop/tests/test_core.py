@@ -130,8 +130,11 @@ def test_shares_are_not_adjusted_to_add_up_to_100():
     assert [share for _, share, _ in results(poll)] == ["~33.3%"] * 3
 
 
-def test_results_with_zero_votes_show_zero_percent_without_raising():
-    assert [share for _, share, _ in results(make_poll())] == ["0%", "0%", "0%"]
+def test_a_poll_with_no_votes_is_all_zero_skulls_without_tie_comments():
+    poll = make_poll()
+
+    assert results(poll) == [("Pizza", "0%", "💀"), ("Sushi", "0%", "💀"), ("Salad", "0%", "💀")]
+    assert tie_comments(poll) == []
 
 
 def test_results_for_the_a_to_f_example():
@@ -171,10 +174,6 @@ def test_a_tiny_share_that_rounds_to_zero_still_earns_its_medal():
     assert results(poll)[1] == ("Sushi", "~0%", "🥈")
 
 
-def test_a_poll_with_no_votes_is_all_skulls():
-    assert [emoji for _, _, emoji in results(make_poll())] == ["💀", "💀", "💀"]
-
-
 def test_tie_comments_for_the_a_to_f_example():
     poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
 
@@ -208,10 +207,6 @@ def test_ties_among_applause_or_skulls_get_no_comment():
     poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 1, "E": 1, "F": 0, "G": 0})
 
     assert tie_comments(poll) == []
-
-
-def test_a_poll_with_no_votes_has_no_tie_comments():
-    assert tie_comments(make_poll()) == []
 
 
 def test_format_share_drops_point_zero_after_rounding():
