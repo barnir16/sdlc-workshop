@@ -101,7 +101,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - [x] /sdlc:plan: 4 tasks
 - [x] /sdlc:build: 4 of 4 tasks, test-first, one commit each
 - [x] /sdlc:test: 12 criteria + 13 edge cases mapped by test-engineer; 8 gaps closed (6 partial, 1 order, 1 app layout), no bugs found; "list under the bar chart" not testable with AppTest element order, left to manual check
-- [ ] /sdlc:review
+- [x] /sdlc:review: 7 findings (all Suggestions): 6 fixed, 1 won't fix, 0 rejected; see review.md
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
@@ -120,4 +120,9 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:14 · /sdlc:test · `uv run python -m pytest -q && uv run python -m ruff check .` → 53 passed, All checks passed
 - 2026-12-16 20:16 · gold-tie wording change (engineer request, spec #10 updated) RED · `uv run python -m pytest -q` → 5 failed, 48 passed (tests expect the new line, expected)
 - 2026-12-16 20:16 · gold-tie wording GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 53 passed; ruff E501 on two test lines, wrapped → All checks passed
+- 2026-12-16 20:20 · review R2 RED · `uv run python -m pytest -q tests/test_core.py` → 1 failed, 43 passed (stray vote key gives 🥈🥈); GREEN full suite + ruff → 54 passed, All checks passed
+- 2026-12-16 20:21 · review R3 RED · `uv run python -m pytest -q tests/test_core.py` → 1 failed, 46 passed (`join_names(["A"])` → `" & A"`); GREEN → 57 passed. Note: first commit went in with a ruff I001 (import order) because the check's exit code was hidden by a pipe; fixed with `ruff check --fix --select I` and amended before anything was pushed → 57 passed, All checks passed
+- 2026-12-16 20:21 · review R5 refactor · full suite + ruff → 57 passed, All checks passed
+- 2026-12-16 20:22 · review R1 RED · `uv run python -m pytest -q` → ImportError: cannot import name 'escape_markdown' (expected); GREEN → 64 passed; ruff E501 on one test line, wrapped → All checks passed
+- 2026-12-16 20:23 · review R6, R7 refactors · full suite + ruff after each → 64 passed, All checks passed
 
