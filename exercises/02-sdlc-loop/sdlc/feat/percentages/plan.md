@@ -1,0 +1,108 @@
+# Plan: Percentages and medals
+
+Spec: [spec.md](spec.md)
+
+## Approach
+
+All rules live in `poll/core.py` as pure functions over the existing `Poll` dict, following
+`CLAUDE.md`: no I/O, no Streamlit, no mutation. `poll/store.py` and the JSON format don't
+change, because shares, medals and comments are all derived from `votes` on the fly.
+
+New public functions in `poll/core.py` (names are a proposal; `/sdlc:build` may refine them):
+
+- `format_share(count, total) -> str`: `50%`, `12.5%`, `~33.3%`, `~0%`. Uses `Decimal` with
+  `ROUND_HALF_UP` so rounding is half-up as the spec says (Python's `round()` rounds half to
+  even), and returns `0%` when `total` is 0.
+- `results(poll) -> list[tuple[str, str, str]]`: `(option, share, emoji)` per option, in
+  creation order. Emoji from "no gaps" ranking over the distinct non-zero vote counts:
+  🥇🥈🥉, then 👏, and 💀 for 0 votes.
+- `tie_comments(poll) -> list[str]`: one fixed line per medal shared by 2+ options, gold →
+  silver → bronze, names in creation order joined as `A & B` / `A, B & C`.
+- `EMPTY_POLL_MESSAGE`: the 🦗 line, shown when `total_votes(poll) == 0`.
+
+`app.py` stays thin: under the existing bar chart and caption, it shows the 🦗 message when
+there are no votes, one line per row from `results`, and each line from `tie_comments`.
+The bar chart and caption are unchanged.
+
+Tests go first in `tests/test_core.py` (one or more per success criterion). `tests/test_app.py`
+gets one wiring test only.
+
+Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff check .`
+(on this machine with `--python C:\Python314\python.exe` after `uv run`).
+
+## Tasks
+
+### Task 1: Show each option's share in a results list
+
+- Acceptance criteria: spec #1, #2, #3, #4, #5, and the "no division by zero, all `0%`"
+  part of #11. The app lists every option with its share under the chart, in creation
+  order (emoji column empty for now).
+- Test that proves it: `format_share` cases `2/4 → 50%`, `0/4 → 0%`, `4/4 → 100%`,
+  `1/8 → 12.5%`, `1/3 → ~33.3%`, `2/3 → ~66.7%`, `1/14 → ~7.1%`, `1/2000 → ~0%`, `0/0 → 0%`,
+  plus a half-up case; `results` keeps creation order when a later option has more votes;
+  1-1-1 gives `~33.3%` three times.
+- Files: `poll/core.py`, `tests/test_core.py`, `app.py`
+- Size: S
+
+### Task 2: Mark ranks with 🥇🥈🥉, 👏 and 💀
+
+- Acceptance criteria: spec #6, #7, #8, and the share + emoji rows of #9 (A–F example).
+- Test that proves it: the A–F example row by row; four distinct counts (5-3-2-1) give
+  🥇🥈🥉👏; 1-1-1 gives three 🥇; an option with 0 votes gets 💀 next to options with votes;
+  1 vote of 2000 is not 💀; a poll with zero votes gives all 💀.
+- Files: `poll/core.py`, `tests/test_core.py`, `app.py`
+- Size: S
+
+### Checkpoint: after Tasks 1–2
+
+- Both checks green; open the app, vote a few times, and see shares and medals update.
+
+### Task 3: Comment on every shared medal
+
+- Acceptance criteria: spec #9 (comments for "A & B" gold and "C & D" silver, none for
+  bronze) and #10 (exact wording, gold → silver → bronze order, `A & B` / `A, B & C`).
+- Test that proves it: A–F example returns exactly the two expected lines; a 3-way gold
+  tie uses `A, B & C`; a bronze tie uses the bronze line; no ties → empty list; ties among
+  👏 or 💀 options → no comment.
+- Files: `poll/core.py`, `tests/test_core.py`, `app.py`
+- Size: S
+
+### Task 4: Crickets when nobody has voted
+
+- Acceptance criteria: spec #11 in full (🦗 message above the list, all `0%` 💀, no tie
+  comments) and #12 (both checks green, every criterion has a test).
+- Test that proves it: `tie_comments` on a fresh poll is empty; the message constant has the
+  exact spec text; one wiring test in `tests/test_app.py`: a fresh poll shows the 🦗 message
+  and a poll with a vote doesn't.
+- Files: `poll/core.py`, `tests/test_core.py`, `app.py`, `tests/test_app.py`
+- Size: S
+
+### Checkpoint: complete
+
+- Both checks green; every spec criterion (#1–#12) maps to a test; manual run of the A–F
+  example in the app.
+
+## Risks
+
+- **Half-up vs. Python's `round()`**: `round(0.125, 2)` and similar use banker's rounding and
+  binary floats, so a share like 12.25% could round the wrong way. Mitigation: `Decimal` with
+  `ROUND_HALF_UP`, plus a test on a `.x5` boundary.
+- **Exact vs. rounded detection** (`12.5%` vs `~12.5%`): decide "exact" by comparing the
+  exact fraction with the rounded value, not by string tricks. Covered by Task 1 tests.
+- **Emoji and the `~`/`…` characters** in Streamlit and on Windows consoles: tests compare
+  strings in Python, not terminal output; the app test checks the rendered text.
+- **`test_app.py` reads elements by index** (`app.caption[0]`): adding new elements could
+  shift indexes. Mitigation: add new output after the existing caption, and run the smoke
+  test after each task.
+
+## SDLC command coverage
+
+- [x] /sdlc:spec: approved 2026-12-16 after 6 questions
+- [x] /sdlc:plan: 4 tasks
+- [ ] /sdlc:build
+- [ ] /sdlc:test
+- [ ] /sdlc:review
+- [ ] /sdlc:code-simplify
+
+## Test evidence
+
