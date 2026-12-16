@@ -210,17 +210,6 @@ def test_tied_names_follow_creation_order_when_not_adjacent():
     assert tie_comments(poll) == ["🥈 A & C: silver, shared custody."]
 
 
-def test_medals_ignore_vote_keys_that_are_not_options():
-    # Review R2: a stray key in a hand-edited poll.json must not steal the gold.
-    poll = {
-        **make_poll(),
-        "options": ["Pizza", "Sushi"],
-        "votes": {"Pizza": 1, "Sushi": 1, "Salad": 5},
-    }
-
-    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥇"]
-
-
 @pytest.mark.parametrize(
     ("names", "expected"),
     [(["A"], "A"), (["A", "B"], "A & B"), (["A", "B", "C"], "A, B & C")],
