@@ -83,3 +83,25 @@ def results(poll: Poll) -> list[tuple[str, str, str]]:
         (option, format_share(count, total), rank_emoji(count, ranked_counts))
         for option, count in tally(poll)
     ]
+
+
+TIE_COMMENTS = {
+    "🥇": "gold, share the spotlight!",
+    "🥈": "silver, shared custody.",
+    "🥉": "bronze, buy one get one free.",
+}
+
+
+def join_names(names: list[str]) -> str:
+    """"A & B", or "A, B & C" for three or more."""
+    return f"{', '.join(names[:-1])} & {names[-1]}"
+
+
+def tie_comments(poll: Poll) -> list[str]:
+    """One line per medal shared by two or more options, gold first, names in creation order."""
+    comments = []
+    for medal in MEDALS:
+        tied = [option for option, _, emoji in results(poll) if emoji == medal]
+        if len(tied) > 1:
+            comments.append(f"{medal} {join_names(tied)}: {TIE_COMMENTS[medal]}")
+    return comments

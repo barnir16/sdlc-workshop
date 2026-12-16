@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from poll import store
-from poll.core import create_poll, results, tally, total_votes, vote
+from poll.core import create_poll, results, tally, tie_comments, total_votes, vote
 
 st.set_page_config(page_title="Live Poll", page_icon="🗳️")
 st.title("🗳️ Live Poll")
@@ -40,6 +40,9 @@ st.caption(f"{total_votes(poll)} votes so far")
 
 for option, share, emoji in results(poll):
     st.markdown(f"**{option}**: {share} {emoji}".rstrip())
+
+for comment in tie_comments(poll):
+    st.markdown(f"_{comment}_")
 
 if st.button("Reset poll"):
     store.clear()

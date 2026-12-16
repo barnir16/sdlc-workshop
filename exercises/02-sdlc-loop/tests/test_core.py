@@ -1,6 +1,14 @@
 import pytest
 
-from poll.core import create_poll, format_share, results, tally, total_votes, vote
+from poll.core import (
+    create_poll,
+    format_share,
+    results,
+    tally,
+    tie_comments,
+    total_votes,
+    vote,
+)
 
 
 def make_poll():
@@ -163,3 +171,36 @@ def test_a_tiny_share_that_rounds_to_zero_still_earns_its_medal():
 
 def test_a_poll_with_no_votes_is_all_skulls():
     assert [emoji for _, _, emoji in results(make_poll())] == ["💀", "💀", "💀"]
+
+
+def test_tie_comments_for_the_a_to_f_example():
+    poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
+
+    assert tie_comments(poll) == [
+        "🥇 A & B: gold, share the spotlight!",
+        "🥈 C & D: silver, shared custody.",
+    ]
+
+
+def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
+    poll = poll_with_votes({"Pizza": 2, "Sushi": 2, "Salad": 2})
+
+    assert tie_comments(poll) == ["🥇 Pizza, Sushi & Salad: gold, share the spotlight!"]
+
+
+def test_a_bronze_tie_gets_the_bronze_comment():
+    poll = poll_with_votes({"Pizza": 5, "Sushi": 3, "Salad": 2, "Tacos": 2})
+
+    assert tie_comments(poll) == ["🥉 Salad & Tacos: bronze, buy one get one free."]
+
+
+def test_no_ties_means_no_comments():
+    poll = poll_with_votes({"Pizza": 3, "Sushi": 2, "Salad": 1})
+
+    assert tie_comments(poll) == []
+
+
+def test_ties_among_applause_or_skulls_get_no_comment():
+    poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 1, "E": 1, "F": 0, "G": 0})
+
+    assert tie_comments(poll) == []

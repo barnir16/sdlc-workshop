@@ -99,7 +99,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [x] /sdlc:build: tasks 1–2 of 4
+- [x] /sdlc:build: tasks 1–3 of 4
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -112,4 +112,6 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:04 · task 1 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 31 passed, All checks passed; AppTest render with votes 1/2/0 → 0 exceptions, rows `~33.3%`, `~66.7%`, `0%`
 - 2026-12-16 20:08 · task 2 RED · `uv run python -m pytest -q tests/test_core.py` → 6 failed, 25 passed (new emoji tests fail: emoji still "", expected)
 - 2026-12-16 20:09 · task 2 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed; AppTest render of the A–F example → 0 exceptions, rows `A 40% 🥇`, `B 40% 🥇`, `C 7% 🥈`, `D 7% 🥈`, `E 6% 🥉`, `F 0% 💀`
+- 2026-12-16 20:10 · task 3 RED · `uv run python -m pytest -q tests/test_core.py` → ImportError: cannot import name 'tie_comments' from 'poll.core' (expected)
+- 2026-12-16 20:11 · task 3 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 42 passed, All checks passed; AppTest render of the A–F example → 0 exceptions, comments `🥇 A & B: gold, share the spotlight!`, `🥈 C & D: silver, shared custody.`
 
