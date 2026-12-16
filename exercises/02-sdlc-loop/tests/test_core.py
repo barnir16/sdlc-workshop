@@ -1,6 +1,7 @@
 import pytest
 
 from poll.core import (
+    EMPTY_POLL_MESSAGE,
     create_poll,
     format_share,
     results,
@@ -204,3 +205,11 @@ def test_ties_among_applause_or_skulls_get_no_comment():
     poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 1, "E": 1, "F": 0, "G": 0})
 
     assert tie_comments(poll) == []
+
+
+def test_the_empty_poll_message():
+    assert EMPTY_POLL_MESSAGE == "🦗 Crickets… this poll is lonelier than a gym in February."
+
+
+def test_a_poll_with_no_votes_has_no_tie_comments():
+    assert tie_comments(make_poll()) == []

@@ -7,6 +7,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from poll import store
+from poll.core import EMPTY_POLL_MESSAGE
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
@@ -43,3 +44,21 @@ def test_invalid_poll_shows_an_error():
 
     assert "two options" in app.error[0].value
     assert store.load() is None
+
+
+def test_a_fresh_poll_shows_crickets_until_someone_votes():
+    app = run_app()
+    app.text_input[0].input("Lunch?")
+    app.text_area[0].input("Pizza\nSushi")
+    app.button[0].click().run()
+
+    assert not app.exception
+    assert EMPTY_POLL_MESSAGE in [m.value for m in app.markdown]
+    assert "**Pizza**: 0% 💀" in [m.value for m in app.markdown]
+
+    app.radio[0].set_value("Sushi")
+    app.button[0].click().run()
+
+    assert not app.exception
+    assert EMPTY_POLL_MESSAGE not in [m.value for m in app.markdown]
+    assert "**Sushi**: 100% 🥇" in [m.value for m in app.markdown]

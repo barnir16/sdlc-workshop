@@ -59,6 +59,8 @@ def format_share(count: int, total: int) -> str:
     return text if rounded == exact else f"~{text}"
 
 
+EMPTY_POLL_MESSAGE = "🦗 Crickets… this poll is lonelier than a gym in February."
+
 MEDALS = ("🥇", "🥈", "🥉")
 APPLAUSE = "👏"
 NO_VOTES = "💀"

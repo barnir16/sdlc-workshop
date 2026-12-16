@@ -4,7 +4,15 @@ import pandas as pd
 import streamlit as st
 
 from poll import store
-from poll.core import create_poll, results, tally, tie_comments, total_votes, vote
+from poll.core import (
+    EMPTY_POLL_MESSAGE,
+    create_poll,
+    results,
+    tally,
+    tie_comments,
+    total_votes,
+    vote,
+)
 
 st.set_page_config(page_title="Live Poll", page_icon="🗳️")
 st.title("🗳️ Live Poll")
@@ -37,6 +45,9 @@ with st.form("vote"):
 chart_data = pd.DataFrame(tally(poll), columns=["Option", "Votes"]).set_index("Option")
 st.bar_chart(chart_data)
 st.caption(f"{total_votes(poll)} votes so far")
+
+if total_votes(poll) == 0:
+    st.markdown(EMPTY_POLL_MESSAGE)
 
 for option, share, emoji in results(poll):
     st.markdown(f"**{option}**: {share} {emoji}".rstrip())
