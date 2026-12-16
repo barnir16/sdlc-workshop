@@ -124,7 +124,7 @@ def test_a_poll_with_no_votes_is_all_zero_skulls_without_tie_comments():
     assert tie_comments(poll) == []
 
 
-def test_results_for_the_a_to_f_example():
+def test_the_a_to_f_example():
     poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
 
     assert results(poll) == [
@@ -135,21 +135,16 @@ def test_results_for_the_a_to_f_example():
         ("E", "6%", "🥉"),
         ("F", "0%", "💀"),
     ]
+    assert tie_comments(poll) == [
+        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
+        "🥈 C & D: silver, shared custody.",
+    ]
 
 
 def test_options_without_votes_get_a_skull_next_to_options_with_votes():
     poll = poll_with_votes({"Pizza": 0, "Sushi": 2, "Salad": 0})
 
     assert [emoji for _, _, emoji in results(poll)] == ["💀", "🥇", "💀"]
-
-
-def test_tie_comments_for_the_a_to_f_example():
-    poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
-
-    assert tie_comments(poll) == [
-        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
-        "🥈 C & D: silver, shared custody.",
-    ]
 
 
 def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
