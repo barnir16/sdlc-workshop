@@ -1,0 +1,6 @@
+# Todo: Percentages and medals
+
+- [x] Task 1: Show each option's share in a results list
+- [x] Task 2: Mark ranks with 🥇🥈🥉, 👏 and 💀
+- [x] Task 3: Comment on every shared medal
+- [x] Task 4: Crickets when nobody has voted

@@ -1,6 +1,15 @@
 import pytest
 
-from poll.core import create_poll, tally, total_votes, vote
+from poll.core import (
+    create_poll,
+    escape_markdown,
+    format_share,
+    results,
+    tally,
+    tie_comments,
+    total_votes,
+    vote,
+)
 
 
 def make_poll():
@@ -71,3 +80,107 @@ def test_total_votes_counts_every_vote():
 
 def test_total_votes_is_zero_for_a_new_poll():
     assert total_votes(make_poll()) == 0
+
+
+def poll_with_votes(counts):
+    """A poll whose options are the keys of `counts`, in order, with those vote counts."""
+    poll = create_poll("Lunch?", list(counts))
+    return {**poll, "votes": dict(counts)}
+
+
+@pytest.mark.parametrize(
+    ("count", "total", "expected"),
+    [
+        (2, 4, "50%"),
+        (1, 8, "12.5%"),
+        (1, 3, "~33.3%"),
+    ],
+)
+def test_format_share(count, total, expected):
+    assert format_share(count, total) == expected
+
+
+def test_format_share_rounds_half_up():
+    # 1 of 16 is exactly 6.25%; half-to-even rounding would give 6.2.
+    assert format_share(1, 16) == "~6.3%"
+
+
+def test_results_keep_creation_order_whatever_the_votes():
+    poll = poll_with_votes({"Pizza": 1, "Sushi": 3, "Salad": 0})
+
+    assert [option for option, _, _ in results(poll)] == ["Pizza", "Sushi", "Salad"]
+
+
+def test_everyone_tied_shares_are_not_adjusted_and_all_get_gold():
+    poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
+
+    assert [(share, emoji) for _, share, emoji in results(poll)] == [("~33.3%", "🥇")] * 3
+
+
+def test_the_a_to_f_example():
+    poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
+
+    assert results(poll) == [
+        ("A", "40%", "🥇"),
+        ("B", "40%", "🥇"),
+        ("C", "7%", "🥈"),
+        ("D", "7%", "🥈"),
+        ("E", "6%", "🥉"),
+        ("F", "0%", "💀"),
+    ]
+    assert tie_comments(poll) == [
+        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
+        "🥈 C & D: silver, shared custody.",
+    ]
+
+
+def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
+    poll = poll_with_votes({"Pizza": 2, "Sushi": 2, "Salad": 2})
+
+    assert tie_comments(poll) == [
+        "🥇 Pizza, Sushi & Salad: gold! go tell your moms how proud they should be right now!"
+    ]
+
+
+def test_ties_among_applause_or_skulls_get_no_comment():
+    poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 1, "E": 1, "F": 0, "G": 0})
+
+    assert tie_comments(poll) == []
+
+
+def test_format_share_drops_point_zero_after_rounding():
+    # 50.01% rounds to 50.0, shown without the ".0" but still marked as rounded.
+    assert format_share(5001, 10000) == "~50%"
+
+
+def test_fifth_rank_and_below_get_applause():
+    poll = poll_with_votes({"A": 5, "B": 4, "C": 3, "D": 2, "E": 1})
+
+    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥈", "🥉", "👏", "👏"]
+
+
+def test_tie_comments_in_gold_silver_bronze_order():
+    poll = poll_with_votes({"A": 3, "B": 3, "C": 2, "D": 2, "E": 1, "F": 1})
+
+    assert tie_comments(poll) == [
+        "🥇 A & B: gold! go tell your moms how proud they should be right now!",
+        "🥈 C & D: silver, shared custody.",
+        "🥉 E & F: bronze, buy one get one free.",
+    ]
+
+
+def test_tied_names_follow_creation_order_when_not_adjacent():
+    poll = poll_with_votes({"A": 2, "B": 5, "C": 2})
+
+    assert tie_comments(poll) == ["🥈 A & C: silver, shared custody."]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("~tilde~ `code` <b> | pipe \\", r"\~tilde\~ \`code\` \<b\> \| pipe \\"),
+    ],
+)
+def test_escape_markdown(text, expected):
+    # Review R1: option names must show literally, not as formatting or links.
+    assert escape_markdown(text) == expected

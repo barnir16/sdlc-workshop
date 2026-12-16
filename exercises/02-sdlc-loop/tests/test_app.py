@@ -8,6 +8,8 @@ from streamlit.testing.v1 import AppTest
 
 from poll import store
 
+CRICKETS = "🦗 Crickets… this poll is lonelier than a gym in February."
+
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
@@ -26,13 +28,19 @@ def test_create_a_poll_then_vote():
     app.text_area[0].input("Pizza\nSushi")
     app.button[0].click().run()
 
+    lines = markdown_values(app)
+    assert not app.exception
     assert app.subheader[0].value == "Lunch?"
+    assert lines.index(CRICKETS) < lines.index("**Pizza**: 0% 💀")
 
-    app.radio[0].set_value("Sushi")
-    app.button[0].click().run()
+    vote_for(app, "Sushi")
+    lines = markdown_values(app)
 
+    assert not app.exception
     assert store.load()["votes"] == {"Pizza": 0, "Sushi": 1}
     assert "1 votes so far" in app.caption[0].value
+    assert CRICKETS not in lines
+    assert "**Sushi**: 100% 🥇" in lines
 
 
 def test_invalid_poll_shows_an_error():
@@ -43,3 +51,28 @@ def test_invalid_poll_shows_an_error():
 
     assert "two options" in app.error[0].value
     assert store.load() is None
+
+
+def vote_for(app, option):
+    app.radio[0].set_value(option)
+    app.button[0].click().run()
+
+
+def markdown_values(app):
+    return [m.value for m in app.markdown]
+
+
+def test_option_names_with_markdown_characters_show_literally():
+    # Review R1.
+    app = run_app()
+    app.text_input[0].input("Lunch?")
+    app.text_area[0].input("a_b*\n[x](y)")
+    app.button[0].click().run()
+    vote_for(app, "a_b*")
+    vote_for(app, "[x](y)")
+    lines = markdown_values(app)
+
+    assert not app.exception
+    assert r"**a\_b\***: 50% 🥇" in lines
+    comment = r"_🥇 a\_b\* & \[x\](y): gold! go tell your moms how proud they should be right now!_"
+    assert lines.index(comment) > lines.index(r"**\[x\](y)**: 50% 🥇")
