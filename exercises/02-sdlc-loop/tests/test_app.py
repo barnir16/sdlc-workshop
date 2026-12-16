@@ -65,14 +65,6 @@ def test_a_fresh_poll_shows_crickets_until_someone_votes():
     assert "**Sushi**: 100% 🥇" in [m.value for m in app.markdown]
 
 
-def create_pizza_sushi_poll():
-    app = run_app()
-    app.text_input[0].input("Lunch?")
-    app.text_area[0].input("Pizza\nSushi")
-    app.button[0].click().run()
-    return app
-
-
 def vote_for(app, option):
     app.radio[0].set_value(option)
     app.button[0].click().run()
@@ -80,17 +72,6 @@ def vote_for(app, option):
 
 def markdown_values(app):
     return [m.value for m in app.markdown]
-
-
-def test_tie_comment_renders_after_the_results_rows():
-    app = create_pizza_sushi_poll()
-    vote_for(app, "Pizza")
-    vote_for(app, "Sushi")
-    lines = markdown_values(app)
-
-    comment = "_🥇 Pizza & Sushi: gold! go tell your moms how proud they should be right now!_"
-    assert not app.exception
-    assert lines.index(comment) > lines.index("**Sushi**: 50% 🥇")
 
 
 def test_option_names_with_markdown_characters_show_literally():
@@ -106,4 +87,4 @@ def test_option_names_with_markdown_characters_show_literally():
     assert not app.exception
     assert r"**a\_b\***: 50% 🥇" in lines
     comment = r"_🥇 a\_b\* & \[x\](y): gold! go tell your moms how proud they should be right now!_"
-    assert comment in lines
+    assert lines.index(comment) > lines.index(r"**\[x\](y)**: 50% 🥇")
