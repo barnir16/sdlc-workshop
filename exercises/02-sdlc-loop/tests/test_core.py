@@ -118,10 +118,10 @@ def test_results_keep_creation_order_whatever_the_votes():
     assert [option for option, _, _ in results(poll)] == ["Pizza", "Sushi", "Salad"]
 
 
-def test_shares_are_not_adjusted_to_add_up_to_100():
+def test_everyone_tied_shares_are_not_adjusted_and_all_get_gold():
     poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
 
-    assert [share for _, share, _ in results(poll)] == ["~33.3%"] * 3
+    assert [(share, emoji) for _, share, emoji in results(poll)] == [("~33.3%", "🥇")] * 3
 
 
 def test_a_poll_with_no_votes_is_all_zero_skulls_without_tie_comments():
@@ -142,12 +142,6 @@ def test_results_for_the_a_to_f_example():
         ("E", "6%", "🥉"),
         ("F", "0%", "💀"),
     ]
-
-
-def test_everyone_tied_with_votes_all_get_gold():
-    poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
-
-    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥇", "🥇"]
 
 
 def test_options_without_votes_get_a_skull_next_to_options_with_votes():
