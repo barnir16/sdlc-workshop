@@ -122,3 +122,44 @@ def test_shares_are_not_adjusted_to_add_up_to_100():
 
 def test_results_with_zero_votes_show_zero_percent_without_raising():
     assert [share for _, share, _ in results(make_poll())] == ["0%", "0%", "0%"]
+
+
+def test_results_for_the_a_to_f_example():
+    poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
+
+    assert results(poll) == [
+        ("A", "40%", "🥇"),
+        ("B", "40%", "🥇"),
+        ("C", "7%", "🥈"),
+        ("D", "7%", "🥈"),
+        ("E", "6%", "🥉"),
+        ("F", "0%", "💀"),
+    ]
+
+
+def test_ranks_below_bronze_get_applause():
+    poll = poll_with_votes({"Pizza": 5, "Sushi": 3, "Salad": 2, "Tacos": 1})
+
+    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥈", "🥉", "👏"]
+
+
+def test_everyone_tied_with_votes_all_get_gold():
+    poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
+
+    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥇", "🥇"]
+
+
+def test_options_without_votes_get_a_skull_next_to_options_with_votes():
+    poll = poll_with_votes({"Pizza": 0, "Sushi": 2, "Salad": 0})
+
+    assert [emoji for _, _, emoji in results(poll)] == ["💀", "🥇", "💀"]
+
+
+def test_a_tiny_share_that_rounds_to_zero_still_earns_its_medal():
+    poll = poll_with_votes({"Pizza": 2999, "Sushi": 1})
+
+    assert results(poll)[1] == ("Sushi", "~0%", "🥈")
+
+
+def test_a_poll_with_no_votes_is_all_skulls():
+    assert [emoji for _, _, emoji in results(make_poll())] == ["💀", "💀", "💀"]

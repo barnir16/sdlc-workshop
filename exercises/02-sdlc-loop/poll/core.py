@@ -59,7 +59,27 @@ def format_share(count: int, total: int) -> str:
     return text if rounded == exact else f"~{text}"
 
 
+MEDALS = ("🥇", "🥈", "🥉")
+APPLAUSE = "👏"
+NO_VOTES = "💀"
+
+
+def rank_emoji(count: int, ranked_counts: list[int]) -> str:
+    """The emoji for `count`, given the distinct non-zero vote counts from high to low.
+
+    Tied counts share a medal and the next count gets the next one ("no gaps").
+    """
+    if count == 0:
+        return NO_VOTES
+    rank = ranked_counts.index(count)
+    return MEDALS[rank] if rank < len(MEDALS) else APPLAUSE
+
+
 def results(poll: Poll) -> list[tuple[str, str, str]]:
     """(option, share, emoji) for each option, in the order the options were created."""
     total = total_votes(poll)
-    return [(option, format_share(count, total), "") for option, count in tally(poll)]
+    ranked_counts = sorted({count for count in poll["votes"].values() if count}, reverse=True)
+    return [
+        (option, format_share(count, total), rank_emoji(count, ranked_counts))
+        for option, count in tally(poll)
+    ]
