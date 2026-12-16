@@ -96,7 +96,9 @@ TIE_COMMENTS = {
 
 
 def join_names(names: list[str]) -> str:
-    """"A & B", or "A, B & C" for three or more."""
+    """"A", "A & B", or "A, B & C" for three or more."""
+    if len(names) == 1:
+        return names[0]
     return f"{', '.join(names[:-1])} & {names[-1]}"
 
 

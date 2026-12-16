@@ -4,6 +4,7 @@ from poll.core import (
     EMPTY_POLL_MESSAGE,
     create_poll,
     format_share,
+    join_names,
     results,
     tally,
     tie_comments,
@@ -261,3 +262,12 @@ def test_medals_ignore_vote_keys_that_are_not_options():
     }
 
     assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥇"]
+
+
+@pytest.mark.parametrize(
+    ("names", "expected"),
+    [(["A"], "A"), (["A", "B"], "A & B"), (["A", "B", "C"], "A, B & C")],
+)
+def test_join_names(names, expected):
+    # Review R3: a single name stands alone instead of " & A".
+    assert join_names(names) == expected
