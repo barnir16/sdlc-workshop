@@ -102,7 +102,7 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - [x] /sdlc:build: 4 of 4 tasks, test-first, one commit each
 - [x] /sdlc:test: 12 criteria + 13 edge cases mapped by test-engineer; 8 gaps closed (6 partial, 1 order, 1 app layout), no bugs found; "list under the bar chart" not testable with AppTest element order, left to manual check
 - [x] /sdlc:review: 7 findings (all Suggestions): 6 fixed, 1 won't fix, 0 rejected; see review.md
-- [x] /sdlc:code-simplify: nothing to simplify (review R5–R7 already refactored; tie_comments comprehension and grouping constants rejected as no gain; join_names one-name branch kept per Y12)
+- [x] /sdlc:code-simplify: nothing to simplify (review R5–R7 already refactored; tie_comments comprehension and grouping constants rejected as no gain; join_names one-name branch kept per Y12, later removed in /yagni pass 2)
 
 ## Test evidence
 
@@ -126,7 +126,8 @@ Checks after every task: `uv run python -m pytest -q` and `uv run python -m ruff
 - 2026-12-16 20:22 · review R1 RED · `uv run python -m pytest -q` → ImportError: cannot import name 'escape_markdown' (expected); GREEN → 64 passed; ruff E501 on one test line, wrapped → All checks passed
 - 2026-12-16 20:23 · review R6, R7 refactors · full suite + ruff after each → 64 passed, All checks passed
 - 2026-12-16 20:25 · /yagni audit (engineer request, before code-simplify) · `uv run python -m pytest -q --durations=12` → 64 passed in 10.10s; app tests ≈ 7.2s of it (4.25s is Streamlit warm-up on the first app test). 12 candidates; Y1–Y11 applied, Y12 (join_names one-name branch from R3) kept by the engineer
-- 2026-12-16 20:38 · /yagni Y1–Y11 · full suite + ruff gated before each of 10 commits → 64 → 50 passed, All checks passed; `pytest -q --durations=6` twice → 3.88s, 3.92s (3 slow app tests removed ≈ 1.1–1.3s of their own time; the rest of the drop is a warmer Streamlit import, not the cuts). Every spec criterion #1–#12 still maps to at least one test
+- 2026-12-16 20:38 · /yagni Y1–Y11 · full suite + ruff gated before each of 11 commits → 64 → 50 passed, All checks passed; `pytest -q --durations=6` twice → 3.88s, 3.92s (3 slow app tests removed ≈ 1.1–1.3s of their own time; the rest of the drop is a warmer Streamlit import, not the cuts). Every spec criterion #1–#12 still maps to at least one test
 
 - 2026-12-16 20:40 · /sdlc:code-simplify · `uv run python -m pytest -q && uv run python -m ruff check .` → 50 passed in 9.01s, All checks passed; no code changed
 - 2026-12-16 20:49 · /yagni pass 2, reachability rule (engineer: "only test what a real user can cause"), group A = this feature's tests · full suite + ruff gated before each of 8 commits → 50 → 32 passed, All checks passed; `pytest -q --durations=5` → 32 passed in 3.21s. Cut: R2 stray-key test, join_names tests + one-name branch (inlined; reverses Y12), 3000-voter case (spec edge row removed), 8 table rows, 3 core tests the A-F example or the app shows; merged A-F results + comments, and the crickets app test into create-and-vote. Spec #1–#12 each still map to a test. Group B (the original exercise's tests, 17 → 6) left for a separate PR
+- 2026-12-16 20:51 · /sdlc:pr G4 · `uv run python -m pytest -q` → 32 passed in 3.33s (exit 0); `uv run python -m ruff check .` → All checks passed! (exit 0)
