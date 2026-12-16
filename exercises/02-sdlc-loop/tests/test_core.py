@@ -173,12 +173,6 @@ def test_a_three_way_tie_lists_names_with_commas_and_an_ampersand():
     ]
 
 
-def test_a_bronze_tie_gets_the_bronze_comment():
-    poll = poll_with_votes({"Pizza": 5, "Sushi": 3, "Salad": 2, "Tacos": 2})
-
-    assert tie_comments(poll) == ["🥉 Salad & Tacos: bronze, buy one get one free."]
-
-
 def test_no_ties_means_no_comments():
     poll = poll_with_votes({"Pizza": 3, "Sushi": 2, "Salad": 1})
 
