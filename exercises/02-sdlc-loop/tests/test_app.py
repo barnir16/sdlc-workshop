@@ -52,9 +52,9 @@ def test_a_fresh_poll_shows_crickets_until_someone_votes():
     app.text_area[0].input("Pizza\nSushi")
     app.button[0].click().run()
 
+    lines = [m.value for m in app.markdown]
     assert not app.exception
-    assert EMPTY_POLL_MESSAGE in [m.value for m in app.markdown]
-    assert "**Pizza**: 0% 💀" in [m.value for m in app.markdown]
+    assert lines.index(EMPTY_POLL_MESSAGE) < lines.index("**Pizza**: 0% 💀")
 
     app.radio[0].set_value("Sushi")
     app.button[0].click().run()
@@ -79,12 +79,6 @@ def vote_for(app, option):
 
 def markdown_values(app):
     return [m.value for m in app.markdown]
-
-
-def test_crickets_render_before_the_results_rows():
-    lines = markdown_values(create_pizza_sushi_poll())
-
-    assert lines.index(EMPTY_POLL_MESSAGE) < lines.index("**Pizza**: 0% 💀")
 
 
 def test_tie_comment_renders_after_the_results_rows():
