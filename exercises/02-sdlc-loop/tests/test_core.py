@@ -250,3 +250,14 @@ def test_four_way_tie_joins_names_with_commas_and_one_ampersand():
     assert tie_comments(poll) == [
         "🥇 A, B, C & D: gold! go tell your moms how proud they should be right now!"
     ]
+
+
+def test_medals_ignore_vote_keys_that_are_not_options():
+    # Review R2: a stray key in a hand-edited poll.json must not steal the gold.
+    poll = {
+        **make_poll(),
+        "options": ["Pizza", "Sushi"],
+        "votes": {"Pizza": 1, "Sushi": 1, "Salad": 5},
+    }
+
+    assert [emoji for _, _, emoji in results(poll)] == ["🥇", "🥇"]

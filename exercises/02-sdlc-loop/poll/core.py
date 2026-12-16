@@ -80,10 +80,11 @@ def rank_emoji(count: int, ranked_counts: list[int]) -> str:
 def results(poll: Poll) -> list[tuple[str, str, str]]:
     """(option, share, emoji) for each option, in the order the options were created."""
     total = total_votes(poll)
-    ranked_counts = sorted({count for count in poll["votes"].values() if count}, reverse=True)
+    counts = tally(poll)
+    ranked_counts = sorted({count for _, count in counts if count}, reverse=True)
     return [
         (option, format_share(count, total), rank_emoji(count, ranked_counts))
-        for option, count in tally(poll)
+        for option, count in counts
     ]
 
 
