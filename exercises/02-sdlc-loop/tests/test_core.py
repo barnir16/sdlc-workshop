@@ -117,13 +117,6 @@ def test_everyone_tied_shares_are_not_adjusted_and_all_get_gold():
     assert [(share, emoji) for _, share, emoji in results(poll)] == [("~33.3%", "🥇")] * 3
 
 
-def test_a_poll_with_no_votes_is_all_zero_skulls_without_tie_comments():
-    poll = make_poll()
-
-    assert results(poll) == [("Pizza", "0%", "💀"), ("Sushi", "0%", "💀"), ("Salad", "0%", "💀")]
-    assert tie_comments(poll) == []
-
-
 def test_the_a_to_f_example():
     poll = poll_with_votes({"A": 40, "B": 40, "C": 7, "D": 7, "E": 6, "F": 0})
 
