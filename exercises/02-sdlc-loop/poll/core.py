@@ -104,9 +104,10 @@ def join_names(names: list[str]) -> str:
 
 def tie_comments(poll: Poll) -> list[str]:
     """One line per medal shared by two or more options, gold first, names in creation order."""
+    rows = results(poll)
     comments = []
     for medal in MEDALS:
-        tied = [option for option, _, emoji in results(poll) if emoji == medal]
+        tied = [option for option, _, emoji in rows if emoji == medal]
         if len(tied) > 1:
             comments.append(f"{medal} {join_names(tied)}: {TIE_COMMENTS[medal]}")
     return comments
