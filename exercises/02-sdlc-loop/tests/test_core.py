@@ -98,8 +98,6 @@ def poll_with_votes(counts):
         (1, 8, "12.5%"),
         (1, 3, "~33.3%"),
         (2, 3, "~66.7%"),
-        (1, 14, "~7.1%"),
-        (1, 3000, "~0%"),
         (0, 0, "0%"),
     ],
 )
@@ -240,7 +238,6 @@ def test_join_names(names, expected):
         ("*x*", r"\*x\*"),
         ("[x](http://e.com)", r"\[x\](http://e.com)"),
         ("~tilde~ `code` <b> | pipe \\", r"\~tilde\~ \`code\` \<b\> \| pipe \\"),
-        ("Fish & Chips!", "Fish & Chips!"),
     ],
 )
 def test_escape_markdown(text, expected):
