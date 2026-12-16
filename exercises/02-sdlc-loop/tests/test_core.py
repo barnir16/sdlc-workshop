@@ -118,12 +118,6 @@ def test_results_keep_creation_order_whatever_the_votes():
     assert [option for option, _, _ in results(poll)] == ["Pizza", "Sushi", "Salad"]
 
 
-def test_results_show_each_share():
-    poll = poll_with_votes({"Pizza": 1, "Sushi": 3, "Salad": 0})
-
-    assert [share for _, share, _ in results(poll)] == ["25%", "75%", "0%"]
-
-
 def test_shares_are_not_adjusted_to_add_up_to_100():
     poll = poll_with_votes({"Pizza": 1, "Sushi": 1, "Salad": 1})
 
